@@ -4,7 +4,7 @@ Free interactive versions of Shift Collab's therapy worksheets, embedded on shif
 
 ## How it fits together
 
-- **This repo** holds the code. `dist/` is what the website loads, served free by jsDelivr from `cdn.jsdelivr.net/gh/<repo>@1/dist/`.
+- **This repo** holds the code. `dist/` is what the website loads, served free by jsDelivr from `cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@v1/dist/`. The `v1` branch is the live release channel; `main` is where work happens.
 - **Webflow** has one loader embed on the Tools CMS template (`dist/webflow-loader.html`). It is set up once and never edited.
 - **The Tools CMS collection** has an **Interactive tool** dropdown. Picking an option shows that tool on the item's page. Blank shows nothing.
 
@@ -13,22 +13,25 @@ Free interactive versions of Shift Collab's therapy worksheets, embedded on shif
 | Task | What to do |
 |---|---|
 | Turn a tool on for a CMS item | In Webflow CMS, set **Interactive tool** on the item, then publish. |
-| Fix or change a tool | Edit `src/tools/<tool>.js`, bump the patch version in `tools.json`, run `python3 build.py`, commit, tag (see Releasing). |
+| Fix or change a tool | Edit `src/tools/<tool>.js`, bump the patch version in `tools.json`, run `python3 build.py`, then release (see Releasing). |
 | Change the shared look | Edit `src/kit.js` (header, buttons, chips, footer, PDF layout). Every tool picks it up. |
 | Add a new tool | Add `src/tools/<slug>.js` and `src/marks/<slug>.svg`, list it in `tools.json`, build and release. Then add a dropdown option in the CMS whose name matches the slug (for example "Daily energy tracker" → `daily-energy-tracker`). |
-| Roll back | Release a new patch version with the old code. |
+| Roll back | Revert the change on main and release again (see Releasing). |
 
 ## Releasing
 
 ```
 python3 build.py
 git add -A && git commit -m "v1.0.1: <what changed>"
-git tag v1.0.1 && git push && git push --tags
+git push origin main          # save the work
+git push origin main:v1       # release it to the website
 ```
 
-The site loads `@1`, the newest `1.x.x` tag, so releases go live without touching Webflow. jsDelivr can take up to about 12 hours to pick up a new tag. To make it immediate, open `https://purge.jsdelivr.net/gh/<repo>@1/dist/<file>.js` for each changed file.
+Then open `https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@v1/dist/<file>.js` for each changed file so the site picks it up within minutes (otherwise jsDelivr refreshes within about 12 hours).
 
-Breaking changes (renaming slugs or tags) need a new major version (`2.0.0`) and a one-line change to the loader in Webflow.
+**Roll back:** `git revert <commit>` on main, then release as above.
+
+**Breaking changes** (renamed slugs or tags) go on a new `v2` branch, with a one-line change to the loader URL in Webflow.
 
 ## Standalone embeds
 
