@@ -4,7 +4,7 @@ Free interactive versions of Shift Collab's therapy worksheets, embedded on shif
 
 ## How it fits together
 
-- **This repo** holds the code. `dist/` is what the website loads, served free by jsDelivr from `cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@v1/dist/`. The `v1` branch is the live release channel; `main` is where work happens.
+- **This repo** holds the code. `dist/` is what the website loads, served free by jsDelivr from `cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/`. The `release` branch is the live release channel; `main` is where work happens.
 - **Webflow** has one loader embed on the Tools CMS template (`dist/webflow-loader.html`). It is set up once and never edited.
 - **The Tools CMS collection** has an **Interactive tool** dropdown. Picking an option shows that tool on the item's page. Blank shows nothing.
 
@@ -24,14 +24,14 @@ Free interactive versions of Shift Collab's therapy worksheets, embedded on shif
 python3 build.py
 git add -A && git commit -m "v1.0.1: <what changed>"
 git push origin main          # save the work
-git push origin main:v1       # release it to the website
+git push origin main:release  # release it to the website
 ```
 
-Then open `https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@v1/dist/<file>.js` for each changed file so the site picks it up within minutes (otherwise jsDelivr refreshes within about 12 hours).
+Then open `https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/<file>.js` for each changed file so the site picks it up within minutes (otherwise jsDelivr refreshes within about 12 hours).
 
 **Roll back:** `git revert <commit>` on main, then release as above.
 
-**Breaking changes** (renamed slugs or tags) go on a new `v2` branch, with a one-line change to the loader URL in Webflow.
+**Breaking changes** (renamed slugs or tags) go on a new `release-v2` branch, with a one-line change to the loader URL in Webflow.
 
 ## Standalone embeds
 

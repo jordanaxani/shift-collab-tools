@@ -8,7 +8,7 @@
   var name = ((slot && slot.getAttribute('data-tool')) || '').trim();
   if (!name || name === 'REPLACE_WITH_CMS_FIELD') { if (slot) slot.remove(); return; }
   var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  var base = slot.getAttribute('data-base') || 'https://cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@v1/dist/';
+  var base = slot.getAttribute('data-base') || 'https://cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/';
   function load(src, cb) {
     var el = document.querySelector('script[src="' + src + '"]');
     if (el) { if (el.getAttribute('data-ok')) cb(); else el.addEventListener('load', cb); return; }

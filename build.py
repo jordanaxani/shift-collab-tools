@@ -15,8 +15,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 cfg = json.load(open(os.path.join(ROOT, 'tools.json')))
 VERSION, REPO = cfg['version'], cfg['repo']
 MAJOR = VERSION.split('.')[0]
-# Releases are served from the v<major> branch (for example v1). Push main to it to release.
-CDN = f"https://cdn.jsdelivr.net/gh/{REPO}@v{MAJOR}/dist/"
+# Releases are served from the "release" branch. Push main to it to release.
+# (Not named v1: jsDelivr reads v1 as a version range and looks for tags.)
+CDN = f"https://cdn.jsdelivr.net/gh/{REPO}@release/dist/"
 
 def minify(js):
     r = subprocess.run(['npx', '-y', 'terser@5.31.0', '-c', '-m', '--comments', 'false'],
