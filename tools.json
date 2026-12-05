@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "repo": "jordanaxani/shift-collab-tools",
+  "tools": [
+    { "slug": "lifestyle-balance-pie", "tag": "shift-balance-pie", "name": "Lifestyle balance pie" },
+    { "slug": "thought-record", "tag": "shift-thought-record", "name": "Thought record" },
+    { "slug": "asking-for-what-you-need", "tag": "shift-dear-script", "name": "Asking for what you need" },
+    { "slug": "priority-matrix", "tag": "shift-priority-matrix", "name": "Priority matrix" }
+  ]
+}
