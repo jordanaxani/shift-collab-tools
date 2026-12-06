@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -86,6 +86,16 @@
       "slug": "imposter-syndrome",
       "tag": "shift-imposter",
       "name": "Imposter syndrome"
+    },
+    {
+      "slug": "behavioural-activation",
+      "tag": "shift-activation",
+      "name": "Behavioural activation"
+    },
+    {
+      "slug": "emotional-bank-account",
+      "tag": "shift-bank-account",
+      "name": "Emotional bank account"
     }
   ]
 }
