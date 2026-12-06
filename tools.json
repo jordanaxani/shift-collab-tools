@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -51,6 +51,21 @@
       "slug": "inner-critic",
       "tag": "shift-inner-critic",
       "name": "Inner critic"
+    },
+    {
+      "slug": "phq-9",
+      "tag": "shift-phq9",
+      "name": "PHQ-9"
+    },
+    {
+      "slug": "gad-7",
+      "tag": "shift-gad7",
+      "name": "GAD-7"
+    },
+    {
+      "slug": "burnout-inventory",
+      "tag": "shift-burnout",
+      "name": "Burnout inventory"
     }
   ]
 }
