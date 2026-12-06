@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.9.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -111,6 +111,21 @@
       "slug": "sensory-experiences",
       "tag": "shift-sensory",
       "name": "Sensory experiences"
+    },
+    {
+      "slug": "adhd-life-map",
+      "tag": "shift-life-map",
+      "name": "ADHD life map"
+    },
+    {
+      "slug": "adhd-reflection",
+      "tag": "shift-adhd-reflection",
+      "name": "ADHD reflection"
+    },
+    {
+      "slug": "student-reflection",
+      "tag": "shift-student-reflection",
+      "name": "Student reflection"
     }
   ]
 }
