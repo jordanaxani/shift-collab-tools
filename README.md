@@ -27,7 +27,7 @@ git push origin main          # save the work
 git push origin main:release  # release it to the website
 ```
 
-Then open `https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/<file>.js` for each changed file so the site picks it up within minutes (otherwise jsDelivr refreshes within about 12 hours).
+Then open `https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/<file>.js` for each changed file so the site picks it up within minutes (otherwise jsDelivr refreshes within about 12 hours). If a file still serves the old version, also purge the branch itself (`https://purge.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release`), wait a minute, then purge the file again. Check by opening the file URL and looking at the version in the first line. Shared code that new tools need goes in `src/lib/` and is inlined at build time (`/*@include name*/`), so a stale `kit.js` can't break a new tool.
 
 **Roll back:** `git revert <commit>` on main, then release as above.
 
