@@ -20,7 +20,7 @@ MAJOR = VERSION.split('.')[0]
 CDN = f"https://cdn.jsdelivr.net/gh/{REPO}@release/dist/"
 
 def minify(js):
-    r = subprocess.run(['npx', '-y', 'terser@5.31.0', '-c', '-m', '--comments', 'false'],
+    r = subprocess.run(['npx', '-y', 'terser@5.31.0', '-c', '-m', '--comments', 'false', '--format', 'ascii_only=true'],
                        input=js, capture_output=True, text=True)
     if r.returncode != 0 or not r.stdout:
         sys.exit('terser failed:\n' + r.stderr[:2000])
