@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -31,6 +31,16 @@
       "slug": "breathing-exercises",
       "tag": "shift-breathing",
       "name": "Breathing exercises"
+    },
+    {
+      "slug": "support-system-map",
+      "tag": "shift-support-map",
+      "name": "Support system map"
+    },
+    {
+      "slug": "values-alignment",
+      "tag": "shift-values-alignment",
+      "name": "Values alignment"
     }
   ]
 }
