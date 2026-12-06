@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -76,6 +76,16 @@
       "slug": "wheel-of-emotions",
       "tag": "shift-emotion-wheel",
       "name": "Wheel of emotions"
+    },
+    {
+      "slug": "unhelpful-thinking",
+      "tag": "shift-thinking-styles",
+      "name": "Unhelpful thinking"
+    },
+    {
+      "slug": "imposter-syndrome",
+      "tag": "shift-imposter",
+      "name": "Imposter syndrome"
     }
   ]
 }
