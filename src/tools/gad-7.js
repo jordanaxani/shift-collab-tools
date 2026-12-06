@@ -1,9 +1,10 @@
 /* gad-7: Tools by Shift Collab. Needs kit.js loaded first. */
 (() => {
   const SC = window.ShiftTools;
-  if (!SC || !SC.screener) { console.error('Shift tools: kit.js (1.4+) must load before gad-7.js'); return; }
+  if (!SC) { console.error('Shift tools: kit.js must load before gad-7.js'); return; }
   SC.tags['gad-7'] = 'shift-gad7';
   const MARK = '__MARK__';
+/*@include screener*/
   const OFTEN = [['Not at all', 0], ['Several days', 1], ['More than half the days', 2], ['Nearly every day', 3]];
   const DIFF = [['Not difficult at all', 0], ['Somewhat difficult', 1], ['Very difficult', 2], ['Extremely difficult', 3]];
   const Q = [
@@ -22,7 +23,7 @@
     'Moderate': 'Your answers suggest moderate symptoms of anxiety. Talking with a therapist or your doctor is a good next step.',
     'Severe': 'Your answers suggest severe symptoms of anxiety. We encourage you to reach out to a therapist or your doctor soon. Anxiety is very treatable, and you do not have to manage it on your own.'
   };
-  SC.screener({
+  screener({
     tag: 'shift-gad7', mark: MARK, sheetTitle: 'GAD-7 Anxiety Self-Check',
     title: 'Anxiety <em>self-check</em>',
     lead: 'The GAD-7 is a short, widely used questionnaire that helps you notice symptoms of anxiety. It takes about two minutes. Your answers stay on this page, and you can save your results to share with a therapist or doctor.',

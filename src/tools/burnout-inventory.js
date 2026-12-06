@@ -1,9 +1,10 @@
 /* burnout-inventory: Tools by Shift Collab. Needs kit.js loaded first. */
 (() => {
   const SC = window.ShiftTools;
-  if (!SC || !SC.screener) { console.error('Shift tools: kit.js (1.4+) must load before burnout-inventory.js'); return; }
+  if (!SC) { console.error('Shift tools: kit.js must load before burnout-inventory.js'); return; }
   SC.tags['burnout-inventory'] = 'shift-burnout';
   const MARK = '__MARK__';
+/*@include screener*/
   const FREQ = [['Always', 100], ['Often', 75], ['Sometimes', 50], ['Seldom', 25], ['Never or almost never', 0]];
   const DEG = [['To a very high degree', 100], ['To a high degree', 75], ['Somewhat', 50], ['To a low degree', 25], ['To a very low degree', 0]];
   const P = ['How often do you feel tired?', 'How often are you physically exhausted?', 'How often are you emotionally exhausted?', 'How often do you think: "I can\'t take it anymore"?', 'How often do you feel worn out?', 'How often do you feel weak and susceptible to illness?'];
@@ -17,7 +18,7 @@
   };
   const avg = (s, ids) => { const v = ids.filter(id => id in s.a).map(id => s.a[id]); return v.length < 3 ? null : Math.round(v.reduce((t, x) => t + x, 0) / v.length); };
   const mk = (pre, list) => list.map(([t, sc, rev], i) => ({ id: pre + (i + 1), text: t, scale: rev ? sc + 'R' : sc }));
-  SC.screener({
+  screener({
     tag: 'shift-burnout', mark: MARK, sheetTitle: 'Burnout Self-Check',
     title: 'Burnout <em>self-check</em>',
     lead: 'This uses the Copenhagen Burnout Inventory, a research-based questionnaire that looks at three kinds of burnout: personal, work-related and client-related. It takes about three minutes. Your answers stay on this page.',

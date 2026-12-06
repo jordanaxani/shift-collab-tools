@@ -39,6 +39,8 @@ for t in cfg['tools']:
     src = open(os.path.join(ROOT, 'src', 'tools', f'{slug}.js')).read()
     mark = open(os.path.join(ROOT, 'src', 'marks', f'{slug}.svg')).read().strip()
     src = src.replace('__MARK__', mark)
+    # Shared libraries are inlined so a tool never depends on a newer kit.js than the CDN has cached.
+    src = re.sub(r'/\*@include (\w[\w-]*)\*/', lambda m: open(os.path.join(ROOT, 'src', 'lib', m.group(1) + '.js')).read(), src)
     tool_min = minify(src)
     open(os.path.join(ROOT, 'dist', f'{slug}.js'), 'w').write(banner + tool_min + '\n')
     sizes[f'{slug}.js'] = len(tool_min)

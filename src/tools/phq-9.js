@@ -1,9 +1,10 @@
 /* phq-9: Tools by Shift Collab. Needs kit.js loaded first. */
 (() => {
   const SC = window.ShiftTools;
-  if (!SC || !SC.screener) { console.error('Shift tools: kit.js (1.4+) must load before phq-9.js'); return; }
+  if (!SC) { console.error('Shift tools: kit.js must load before phq-9.js'); return; }
   SC.tags['phq-9'] = 'shift-phq9';
   const MARK = '__MARK__';
+/*@include screener*/
   const OFTEN = [['Not at all', 0], ['Several days', 1], ['More than half the days', 2], ['Nearly every day', 3]];
   const DIFF = [['Not difficult at all', 0], ['Somewhat difficult', 1], ['Very difficult', 2], ['Extremely difficult', 3]];
   const Q = [
@@ -25,7 +26,7 @@
     'Moderately severe': 'Your answers suggest moderately severe symptoms of depression. We encourage you to speak with a therapist or your doctor soon. Support can make a real difference.',
     'Severe': 'Your answers suggest severe symptoms of depression. Please reach out to your doctor or a therapist soon. You do not have to manage this on your own.'
   };
-  SC.screener({
+  screener({
     tag: 'shift-phq9', mark: MARK, sheetTitle: 'PHQ-9 Depression Self-Check',
     title: 'Depression <em>self-check</em>',
     lead: 'The PHQ-9 is a short, widely used questionnaire that helps you notice symptoms of depression. It takes about two minutes. Your answers stay on this page, and you can save your results to share with a therapist or doctor.',
