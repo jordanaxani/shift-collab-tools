@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -96,6 +96,21 @@
       "slug": "emotional-bank-account",
       "tag": "shift-bank-account",
       "name": "Emotional bank account"
+    },
+    {
+      "slug": "adhd-weekly-tracker",
+      "tag": "shift-week-tracker",
+      "name": "ADHD weekly tracker"
+    },
+    {
+      "slug": "new-moms-wellbeing",
+      "tag": "shift-nests",
+      "name": "New moms wellbeing"
+    },
+    {
+      "slug": "sensory-experiences",
+      "tag": "shift-sensory",
+      "name": "Sensory experiences"
     }
   ]
 }
