@@ -128,7 +128,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .dash li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:1px;background:var(--peach)}
 .chip{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font:300 15px/1.4 'Poppins',Arial,sans-serif;color:var(--ivy);display:inline-flex;align-items:center;gap:6px;transition:background .14s var(--ease)}
 .chip:hover{background:var(--cloudl)}
-.chip[aria-pressed=true]{background:var(--ivy);border-color:var(--ivy);color:var(--cloud)}
+.chip[aria-pressed=true],.chip[aria-checked=true],.chip[aria-pressed=true]:hover,.chip[aria-checked=true]:hover{background:var(--ivy);border-color:var(--ivy);color:var(--cloud)}
 .chip svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .chip:focus-visible{outline:2px solid var(--ivy);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
