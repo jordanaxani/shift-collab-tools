@@ -5,7 +5,7 @@ Free interactive versions of Shift Collab's therapy worksheets, embedded on shif
 ## How it fits together
 
 - **This repo** holds the code. `dist/` is what the website loads, served free by jsDelivr from `cdn.jsdelivr.net/gh/jordanaxani/shift-collab-tools@release/dist/`. The `release` branch is the live release channel; `main` is where work happens.
-- **Webflow** has one loader embed on the Tools CMS template (`dist/webflow-loader.html`). It is set up once and never edited.
+- **Webflow** has two elements on the Tools CMS template, set up once and never edited: a slot div whose `data-shift-tool` attribute is bound to the **Interactive Tool** CMS field (Navigator: "Interactive tool slot"), and a Code Embed holding `dist/webflow-loader.html` (Navigator: "Interactive tool loader (do not edit)"). Any other page can show a tool with `<div data-shift-tool="Thought record"></div>` plus the same loader.
 - **The Tools CMS collection** has an **Interactive tool** dropdown. Picking an option shows that tool on the item's page. Blank shows nothing.
 
 ## Everyday tasks

@@ -48,33 +48,40 @@ for t in cfg['tools']:
     open(os.path.join(ROOT, 'dist', 'embeds', f'{slug}.html'), 'w').write(standalone)
     sizes[f'embeds/{slug}.html'] = len(standalone)
 
-# The Webflow loader. The CMS option name becomes the file slug, so adding a tool never touches this.
-loader = """<!-- Tools by Shift Collab loader. Put this in ONE Code Embed on the Tools CMS template.
-     Replace the data-tool value with the "Interactive tool" CMS field (+ Add Field in the embed editor).
-     Blank field = nothing shows. Code lives at https://github.com/%(repo)s -->
-<div class="shift-tool-slot" data-tool="REPLACE_WITH_CMS_FIELD"></div>
+# The Webflow loader: a script that reads data-shift-tool on any element on the page.
+# On the Tools CMS template, that attribute sits on a div bound to the "Interactive Tool" CMS field.
+# The option name becomes the file slug, so adding a tool never touches this.
+loader = """<!-- Tools by Shift Collab loader. Code Embed on the Tools CMS template, placed after the slot div.
+     Slot: <div data-shift-tool="Thought record"></div>, with data-shift-tool bound to the Interactive Tool CMS field
+     (Element settings > Custom attributes > connect to field). Blank = hidden.
+     Code: https://github.com/%(repo)s -->
 <script>
-(function (s) {
-  var slot = s.previousElementSibling;
-  var name = ((slot && slot.getAttribute('data-tool')) || '').trim();
-  if (!name || name === 'REPLACE_WITH_CMS_FIELD') { if (slot) slot.remove(); return; }
-  var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  var base = slot.getAttribute('data-base') || '%(cdn)s';
-  function load(src, cb) {
+(function () {
+  var BASE = '%(cdn)s';
+  function load(src, cb, fail) {
     var el = document.querySelector('script[src="' + src + '"]');
     if (el) { if (el.getAttribute('data-ok')) cb(); else el.addEventListener('load', cb); return; }
     el = document.createElement('script'); el.src = src; el.async = true;
     el.onload = function () { el.setAttribute('data-ok', '1'); cb(); };
-    el.onerror = function () { slot.remove(); };
+    el.onerror = fail;
     document.head.appendChild(el);
   }
-  load(base + 'kit.js', function () {
-    load(base + slug + '.js', function () {
-      var tag = window.ShiftTools && window.ShiftTools.tags[slug];
-      if (tag) slot.appendChild(document.createElement(tag)); else slot.remove();
-    });
+  document.querySelectorAll('[data-shift-tool]:not([data-shift-ready])').forEach(function (slot) {
+    slot.setAttribute('data-shift-ready', '1');
+    var name = (slot.getAttribute('data-shift-tool') || '').trim();
+    var hide = function () { slot.style.display = 'none'; };
+    if (!name) return hide();
+    slot.style.margin = '32px 0';
+    var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    var base = slot.getAttribute('data-base') || BASE;
+    load(base + 'kit.js', function () {
+      load(base + slug + '.js', function () {
+        var tag = window.ShiftTools && window.ShiftTools.tags[slug];
+        if (tag) slot.appendChild(document.createElement(tag)); else hide();
+      }, hide);
+    }, hide);
   });
-})(document.currentScript);
+})();
 </script>
 """ % {'repo': REPO, 'cdn': CDN}
 open(os.path.join(ROOT, 'dist', 'webflow-loader.html'), 'w').write(loader)
