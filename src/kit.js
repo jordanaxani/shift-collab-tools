@@ -133,6 +133,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .chip:focus-visible{outline:2px solid var(--ivy);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .foot{margin-top:clamp(22px,3vw,34px)}
+.match{margin:18px 0 0;font-size:15px;max-width:none}
+.match a{color:var(--ivy);font-weight:500;text-decoration:underline;text-decoration-color:var(--peach);text-decoration-thickness:2px;text-underline-offset:3px}
+.match a:hover{text-decoration-color:var(--ivy)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--stone8)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 @media(max-width:520px){.head{grid-template-columns:minmax(0,1fr)}.mark{grid-row:1;width:60px}}
@@ -142,7 +145,9 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   const CRISIS = `<p class="crisis">If you're in crisis or need immediate support, call or text 9-8-8 (Suicide Crisis Helpline), or call 911.</p>`;
 
   const head = (title, lead, mark) => `<header class="head"><div><p class="eyebrow">Tools by Shift Collab</p><h2>${title}</h2><p class="lead">${lead}</p></div>${mark ? `<div class="mark" aria-hidden="true">${mark}</div>` : ''}</header>`;
-  const foot = (credit, before = '') => `<div class="foot">${before}${PRIVACY}${CRISIS}${credit ? `<p class="credit">${credit}</p>` : ''}</div>`;
+  const MATCH_URL = 'https://www.shiftcollab.com/start';
+  const MATCH = `<p class="match">Want support with this? <a href="${MATCH_URL}" target="_top">Get matched with a Shift Collab therapist</a></p>`;
+  const foot = (credit, before = '') => `<div class="foot">${before}${MATCH}${PRIVACY}${CRISIS}${credit ? `<p class="credit">${credit}</p>` : ''}</div>`;
   const toastEl = (preview = '') => `<p class="toast" id="toast" role="status" aria-live="polite">${inFrame && preview ? preview : ''}</p>`;
   const PREVIEW = 'Preview mode: saving and downloads switch on once this is embedded on shiftcollab.com.';
   function confirmReset(btn, label, fn) {
@@ -153,5 +158,5 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   // One print layout for every tool: Ivy header band, body, privacy + credit footer.
   const sheet = (title, body, credit) => `<div class="ph"><h1>${title}</h1><p>Tools by Shift Collab · ${today()}</p></div>${body}<p class="pf">Made privately on your device with Tools by Shift Collab. Shift Collab did not receive or store anything on this page.${credit ? ' ' + credit + '.' : ''} shiftcollab.com</p>`;
 
-  return { version: '__VERSION__', tags: {}, loadFonts, esc, nl, inFrame, today, fileDate, printSheet, download, copy, ICON, BASE_CSS, PRIVACY, CRISIS, head, foot, toastEl, PREVIEW, confirmReset, sheet };
+  return { version: '__VERSION__', tags: {}, loadFonts, esc, nl, inFrame, today, fileDate, printSheet, download, copy, ICON, BASE_CSS, PRIVACY, CRISIS, head, foot, toastEl, PREVIEW, confirmReset, sheet, MATCH_URL };
 })();

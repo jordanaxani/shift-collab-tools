@@ -62,7 +62,7 @@
     class Screener extends HTMLElement {
       constructor() { super(); this.root = this.attachShadow({ mode: 'closed' }); this.s = blankS(); }
       connectedCallback() { SC.loadFonts(); this.render(); }
-      get book() { return this.getAttribute('booking-url') || 'https://shift.janeapp.com'; }
+      get book() { return this.getAttribute('match-url') || this.getAttribute('booking-url') || SC.MATCH_URL || 'https://www.shiftcollab.com/start'; }
       items() { return cfg.sections.flatMap(sec => this.s.skip[sec.key] ? [] : sec.items); }
       render() {
         const r = this.root, s = this.s; let n = 0;
@@ -118,9 +118,10 @@
         res.innerHTML = `<p class="label">Your results</p><h3>${cfg.resultTitle || 'What your answers <em>suggest</em>'}</h3>
           ${out.alert ? SAFE : ''}
           ${out.rows.map(row => this.rowHTML(row)).join('')}
+          <p class="rtext" style="margin-top:18px">Answer a few short questions and we’ll match you with a Shift Collab therapist who fits what you’re looking for.</p>
           <p class="note">${cfg.notDx || 'This is a screening tool, not a diagnosis. Only a qualified health professional can diagnose a mental health condition. Your score is a starting point for a conversation.'}</p>
           <div class="actions">
-            <a class="btn" href="${SC.esc(book)}" target="_blank" rel="noopener">Book a Meet &amp; Greet with a therapist</a>
+            <a class="btn" href="${SC.esc(book)}" target="_top">Get matched with a therapist</a>
             <button class="btn ghost" id="pdf" type="button">${SC.ICON.download}Save my results as PDF</button>
           </div>`;
         res.querySelector('#pdf').addEventListener('click', () => this.savePDF(out));
