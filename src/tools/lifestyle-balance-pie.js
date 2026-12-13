@@ -65,12 +65,12 @@
 .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cloudl);font-weight:500;font-size:13px;color:var(--ivy)}
 .row input[type=text]{border:0;border-bottom:1px solid transparent;border-radius:0;padding:4px 0;font-weight:500;background:transparent}
 .row input[type=text]:hover{border-bottom-color:var(--line2)}
-.row input[type=text]:focus-visible{outline:0;border-bottom-color:var(--ivy)}
+.row input[type=text]:focus-visible{outline:2px solid var(--ivy);outline-offset:2px;border-radius:4px}
 .row .val{text-align:right}
 .row input[type=range]{grid-column:2/4}
 .row{grid-template-columns:28px minmax(0,1fr) 40px}
 @media(min-width:520px){.row{grid-template-columns:28px minmax(0,.85fr) minmax(0,1.15fr) 34px;padding:10px 16px}.row .num{grid-area:1/1}.row input[type=text]{grid-area:1/2}.row input[type=range]{grid-area:1/3}.row .val{grid-area:1/4}}
-.scalehint{display:flex;justify-content:space-between;font-size:12px;color:var(--stone);grid-column:2/4;margin-top:-4px}
+.scalehint{display:flex;justify-content:space-between;font-size:12px;color:var(--stone8);grid-column:2/4;margin-top:-4px}
 .hint{font-size:13.5px;color:var(--stone8);margin:0 0 12px}
 .sum{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3vw,36px)}
 @media(min-width:640px){.sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -119,8 +119,8 @@
     </div>
   </div>
   <div class="sum">
-    <div class="card"><h4 class="label"><span class="dot" style="background:#EEA880"></span>Lowest areas</h4><ul id="lo"></ul></div>
-    <div class="card"><h4 class="label"><span class="dot" style="background:#16434A"></span>Highest areas</h4><ul id="hi"></ul></div>
+    <div class="card"><p class="label"><span class="dot" style="background:#EEA880"></span>Lowest areas</p><ul id="lo"></ul></div>
+    <div class="card"><p class="label"><span class="dot" style="background:#16434A"></span>Highest areas</p><ul id="hi"></ul></div>
   </div>
   <div class="card plan">
     <label for="plan"><h3>Your <em>plan</em></h3></label>

@@ -65,7 +65,7 @@
 .quad.do .task select option{color:var(--ivy)}
 .quad.do .x{color:var(--stonel)}
 .quad.do .x:hover{background:rgba(255,255,255,.1);color:var(--cloud)}
-.qempty{font-size:14px;color:var(--stone);margin-top:14px;font-style:italic}
+.qempty{font-size:14px;color:var(--stone8);margin-top:14px;font-style:italic}
 .quad.do .qempty{color:var(--stonel)}
 .startrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--stone8)}
 `;

@@ -51,7 +51,7 @@
 .prow .k{font:500 12px/1.4 'Poppins',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--peachl)}
 .prow .v{font:300 clamp(19px,2.3vw,23px)/1.4 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}
 .prow .v.crit{text-decoration:line-through;text-decoration-color:var(--peach);opacity:.75}
-.prow .v.gap{font:italic 300 15px/1.5 'Poppins',Arial,sans-serif;opacity:.6;text-decoration:none}
+.prow .v.gap{font:italic 300 15px/1.5 'Poppins',Arial,sans-serif;opacity:.8;text-decoration:none}
 .pocket .actions{margin-top:18px}
 .pocket .btn.ghost{background:transparent;border-color:var(--cloud);color:var(--cloud)}
 .pocket .btn.ghost:hover{background:rgba(231,230,225,.12)}

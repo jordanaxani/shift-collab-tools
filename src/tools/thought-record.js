@@ -27,7 +27,7 @@
 
   const CSS = `
 .nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 clamp(18px,3vw,26px);padding:0;list-style:none}
-.nav button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 2px 0;border-top:3px solid var(--stonel);font:500 12px/1.3 'Poppins',Arial,sans-serif;color:var(--stone);text-align:left;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 2px 0;border-top:3px solid var(--stonel);font:500 12px/1.3 'Poppins',Arial,sans-serif;color:var(--stone8);text-align:left;min-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav button[aria-current=step]{border-top-color:var(--ivy);color:var(--ivy)}
 .nav button.done{border-top-color:var(--stone7);color:var(--stone8)}
 .nav button:focus-visible{outline:2px solid var(--ivy);outline-offset:2px}
@@ -61,7 +61,7 @@ summary{cursor:pointer;font-weight:500;font-size:14px;min-height:32px}
 .sec h4 button{all:unset;cursor:pointer;font:300 13px 'Poppins',Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--stone8);text-decoration:underline;text-underline-offset:3px}
 .sec h4 button:focus-visible{outline:2px solid var(--ivy);outline-offset:2px}
 .sec .txt{white-space:pre-wrap;overflow-wrap:anywhere}
-.sec .none{color:var(--stone)}
+.sec .none{color:var(--stone8)}
 .bars{display:grid;gap:12px}
 .bar .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
 .bar .lab b{font-weight:500}

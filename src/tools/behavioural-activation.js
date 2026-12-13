@@ -45,7 +45,7 @@
 .side{background:var(--cloud05);border-radius:14px;padding:12px 14px}
 .side.after{background:var(--peachl)}
 .side h4{margin:0 0 6px;font:500 12px/1.4 'Poppins',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--stone8)}
-.side.after h4{color:var(--sand)}
+.side.after h4{color:var(--ivy)}
 .m{display:grid;grid-template-columns:100px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:14px;min-height:36px}
 .m output{text-align:right;font:300 22px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
 .m output.none{font:300 12px/1 'Poppins',Arial,sans-serif;color:var(--stone8)}

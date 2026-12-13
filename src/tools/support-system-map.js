@@ -37,7 +37,7 @@
 .stepcard{margin-top:14px}
 .stepcard h3{margin-bottom:6px}
 .sub{color:var(--stone8);font-size:15px;margin:0 0 14px}
-.suggest{font-size:13.5px;color:var(--sand);margin-top:10px;max-width:none}
+.suggest{font-size:13.5px;color:var(--sandt);margin-top:10px;max-width:none}
 .msg{display:grid;gap:clamp(16px,3vw,28px);grid-template-columns:minmax(0,1fr)}
 @media(min-width:880px){.msg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .field label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
@@ -86,7 +86,7 @@
   </div>
   <div class="card stepcard">
     <p class="label">2</p><h3>Which box will you work on <em>first?</em></h3>
-    <div class="chips" role="radiogroup" aria-label="Box to work on first">${TYPES.map(([k, n]) => `<button type="button" class="chip" role="radio" data-first="${k}" aria-checked="${s.first === k}" aria-pressed="${s.first === k}">${s.first === k ? SC.ICON.check : ''}${n}</button>`).join('')}</div>
+    <div class="chips" role="radiogroup" aria-label="Box to work on first">${TYPES.map(([k, n]) => `<button type="button" class="chip" role="radio" data-first="${k}" aria-checked="${s.first === k}">${s.first === k ? SC.ICON.check : ''}${n}</button>`).join('')}</div>
     <p class="suggest" id="suggest"></p>
   </div>
   <div class="card stepcard">

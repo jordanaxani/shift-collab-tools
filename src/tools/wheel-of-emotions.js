@@ -64,7 +64,7 @@ summary{cursor:pointer;font-weight:500;font-size:14.5px;min-height:32px;display:
 .empty{font-size:15px;color:var(--stone8);font-style:italic;max-width:none;margin:0}
 .insight{margin-top:14px;background:var(--ivy);color:var(--cloud);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55}
 .insight b{font-weight:500;color:var(--peachl)}
-.limit{font-size:13.5px;color:var(--sand);margin:10px 0 0;max-width:none;min-height:1.3em}
+.limit{font-size:13.5px;color:var(--sandt);margin:10px 0 0;max-width:none;min-height:1.3em}
 .tips{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--stone8)}
 .tips li{display:flex;gap:8px}
 .tips li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--peach);margin-top:8px}

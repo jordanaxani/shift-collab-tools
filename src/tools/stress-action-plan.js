@@ -44,7 +44,7 @@
 .rate output{flex:none;min-width:64px;text-align:right;font:300 30px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
 .rate output small{font:300 13px/1 'Poppins',Arial,sans-serif;color:var(--stone8)}
 .rate output.none{font:300 13px/1.3 'Poppins',Arial,sans-serif;color:var(--stone8)}
-.ahint{font-size:13.5px;color:var(--sand);margin:8px 0 0;max-width:none;min-height:1.3em}
+.ahint{font-size:13.5px;color:var(--sandt);margin:8px 0 0;max-width:none;min-height:1.3em}
 .add{margin-top:14px}
 .plan{display:grid;gap:10px}
 .pl{display:grid;gap:6px 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0;border-top:1px solid var(--line)}

@@ -5,6 +5,8 @@ window.ShiftTools = window.ShiftTools || (() => {
   const FONT_ID = 'sc-tools-fonts';
   function loadFonts() {
     if (document.getElementById(FONT_ID)) return;
+    // The site already self-hosts Poppins and Cormorant Garamond: reuse them, no extra request to Google.
+    try { const f = new Set([...document.fonts].map(x => x.family.replace(/["']/g, ''))); if (f.has('Poppins') && f.has('Cormorant Garamond')) return; } catch (e) {}
     const l = document.createElement('link');
     l.id = FONT_ID; l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poppins:wght@300;500&display=swap';
@@ -46,7 +48,7 @@ window.ShiftTools = window.ShiftTools || (() => {
     document.getElementById(id)?.remove();
     document.getElementById(id + '-css')?.remove();
     const st = document.createElement('style'); st.id = id + '-css'; st.textContent = PRINT_CSS;
-    const root = document.createElement('div'); root.id = id; root.innerHTML = html;
+    const root = document.createElement('div'); root.id = id; root.setAttribute('data-clarity-mask', 'True'); root.setAttribute('data-hs-do-not-collect', 'true'); root.innerHTML = html;
     document.head.appendChild(st); document.body.appendChild(root);
     const clean = () => { root.remove(); st.remove(); window.removeEventListener('afterprint', clean); };
     window.addEventListener('afterprint', clean);
@@ -75,7 +77,7 @@ window.ShiftTools = window.ShiftTools || (() => {
 
   const BASE_CSS = `
 :host{all:initial;display:block;font-family:'Poppins',Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.55;color:#16434A;
-  --ivy:#16434A;--ivy9:#0D2B30;--ivyl:#2F5B63;--stone:#839794;--stone7:#6E817F;--stone8:#5C6C6A;--stonel:#C3CDCB;--stone2:#DAE0DF;
+  --ivy:#16434A;--ivy9:#0D2B30;--ivyl:#2F5B63;--stone:#839794;--stone7:#6E817F;--stone8:#525F5D;--sandt:#8A5230;--stonel:#C3CDCB;--stone2:#DAE0DF;
   --cloud:#E7E6E1;--cloudl:#F2F2F1;--cloud05:#F9F8F6;--peach:#EEA880;--peachl:#F5CEB7;--peach3:#FBE5D9;--sand:#B36E48;
   --line:rgba(23,67,75,.12);--line2:rgba(23,67,75,.24);
   --sh:0 2px 6px rgba(23,67,75,.06),0 1px 2px rgba(23,67,75,.04);--shm:0 8px 24px rgba(23,67,75,.08),0 2px 4px rgba(23,67,75,.04);
@@ -113,7 +115,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .privacy .ico{color:var(--ivy);margin-top:1px;flex:none;width:18px;height:18px;display:inline-flex}
 .toast{font-size:13.5px;color:var(--ivy);min-height:20px;margin-top:8px}
 .crisis{font-size:13px;color:var(--stone8);margin-top:6px;max-width:none}
-.credit{font-size:12px;color:var(--stone);margin-top:6px;max-width:none}
+.credit{font-size:12px;color:var(--stone8);margin-top:6px;max-width:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ---- Tools kit: shared components (keep every tool on these) ---- */
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,32px);align-items:start;margin-bottom:clamp(22px,3vw,34px)}
@@ -121,7 +123,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .mark svg{width:56%;height:56%;display:block}
 .label{font:500 12px/1.35 'Poppins',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--stone8);margin:0 0 8px}
 .numeral{font:300 26px/1 'Cormorant Garamond',Georgia,serif;color:var(--ivy);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
-.numeral small{font:300 14px 'Cormorant Garamond',Georgia,serif;color:var(--stone)}
+.numeral small{font:300 14px 'Cormorant Garamond',Georgia,serif;color:var(--stone8)}
 .tint{background:var(--cloud05);border-radius:14px;padding:12px 16px}
 .dash{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
 .dash li{position:relative;padding-left:22px;color:var(--stone8);font-size:15px}

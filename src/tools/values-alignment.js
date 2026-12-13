@@ -69,7 +69,7 @@
 .vb ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .vb li{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.7);font-size:14.5px}
 .vb.now li{background:rgba(231,230,225,.14)}
-.vb .empty{font-size:14px;opacity:.75;font-style:italic}
+.vb .empty{font-size:14px;font-style:italic}
 .read{margin-top:14px;font-size:15.5px;max-width:none}
 .refl .q > label{font-weight:400;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(20px,2.4vw,24px);line-height:1.25;margin-bottom:10px}
 .refl textarea{min-height:96px}

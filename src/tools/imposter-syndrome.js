@@ -46,7 +46,7 @@
 .count span{padding:6px 12px;border-radius:999px;background:var(--ivy);color:var(--cloud);font-size:13.5px}
 .count span b{font-weight:500;color:var(--peachl);margin-right:4px}
 .bubble{background:var(--ivy);color:var(--cloud);border-radius:22px 22px 22px 6px;padding:18px 20px;font-size:16.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.bubble .gap{opacity:.6;font-style:italic}
+.bubble .gap{opacity:.8;font-style:italic}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .lognote{font-size:13.5px;color:var(--stone8);margin:10px 0 0;max-width:none}
 `;

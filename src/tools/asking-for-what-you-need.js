@@ -35,7 +35,7 @@
 .stem span{padding:12px 0 12px 14px;color:var(--stone8);white-space:nowrap;font-size:16px}
 .stem textarea{border:0;min-height:52px;padding-left:6px;resize:vertical;outline:0;flex:1}
 @media(max-width:600px){.stem{flex-direction:column}.stem span{padding:10px 14px 0;font-size:14px}.stem textarea{padding-left:14px;width:100%}.part{grid-template-columns:32px minmax(0,1fr);padding:16px}.letter{font-size:40px}}
-.nudge{font-size:13px;color:var(--sand);margin-top:6px;min-height:0}
+.nudge{font-size:13px;color:var(--sandt);margin-top:6px;min-height:0}
 .nudge:empty{display:none}
 .side .card h3{margin-bottom:6px}
 .bubble{position:relative;background:var(--ivy);color:var(--cloud);border-radius:22px 22px 22px 6px;padding:20px 22px;font-size:17px;line-height:1.6;margin:14px 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}

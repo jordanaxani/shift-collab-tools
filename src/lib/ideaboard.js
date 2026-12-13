@@ -50,7 +50,7 @@
 .prow .k{font:500 12px/1.5 'Poppins',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--peachl)}
 .prow .v{font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
 .prow .v.big{font:300 clamp(20px,2.4vw,24px)/1.35 'Cormorant Garamond',Georgia,serif}
-.prow .v.gap{opacity:.6;font-style:italic}
+.prow .v.gap{opacity:.8;font-style:italic}
 .plan .actions{margin-top:16px}
 .plan .btn.ghost{background:transparent;border-color:var(--cloud);color:var(--cloud)}
 .plan .btn.ghost:hover{background:rgba(231,230,225,.12)}

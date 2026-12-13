@@ -74,12 +74,13 @@ loader = """<!-- Tools by Shift Collab loader. Code Embed on the Tools CMS templ
     var hide = function () { slot.style.display = 'none'; };
     if (!name) return hide();
     slot.style.margin = '32px 0';
+    slot.style.minHeight = '100vh'; // hold space so the page below doesn't jump when the tool appears
     var slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     var base = slot.getAttribute('data-base') || BASE;
     load(base + 'kit.js', function () {
       load(base + slug + '.js', function () {
         var tag = window.ShiftTools && window.ShiftTools.tags[slug];
-        if (tag) slot.appendChild(document.createElement(tag)); else hide();
+        if (tag) { slot.appendChild(document.createElement(tag)); requestAnimationFrame(function () { slot.style.minHeight = ''; }); } else hide();
       }, hide);
     }, hide);
   });

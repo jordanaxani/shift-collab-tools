@@ -100,7 +100,7 @@
 
     drawTabs() {
       const r = this.root, s = this.s, t = todayIdx();
-      r.getElementById('tabs').innerHTML = DAYS.map((d, i) => { const l = s.days[i], dn = l.filter(x => x.done).length; return `<button type="button" class="tab${i === t ? ' today' : ''}" role="tab" id="tab-${i}" data-day="${i}" aria-selected="${s.day === i}" tabindex="${s.day === i ? 0 : -1}" aria-label="${d}${i === t ? ', today' : ''}, ${dn} of ${l.length} done">${d.slice(0, 3)}<small>${l.length ? `${dn}/${l.length}` : '·'}</small></button>`; }).join('');
+      r.getElementById('tabs').innerHTML = DAYS.map((d, i) => { const l = s.days[i], dn = l.filter(x => x.done).length; return `<button type="button" class="tab${i === t ? ' today' : ''}" role="tab" id="tab-${i}" data-day="${i}" aria-selected="${s.day === i}" tabindex="${s.day === i ? 0 : -1}"><span aria-hidden="true">${d.slice(0, 3)}</span><span class="sr">${d}${i === t ? ', today' : ''}</span><small aria-hidden="true">${l.length ? `${dn}/${l.length}` : '·'}</small><span class="sr">, ${dn} of ${l.length} done</span></button>`; }).join('');
       r.querySelectorAll('[data-day]').forEach(b => {
         b.addEventListener('click', () => this.go(+b.dataset.day));
         b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); this.go((s.day + d + 7) % 7, true); } });

@@ -38,7 +38,7 @@
 .card + .card{margin-top:14px}
 .card h3{margin-bottom:6px}
 .sub{color:var(--stone8);font-size:15px;margin:0 0 16px}
-.caphint{font-size:14px;color:var(--sand);margin:10px 0 0;max-width:none;min-height:1.4em}
+.caphint{font-size:14px;color:var(--sandt);margin:10px 0 0;max-width:none;min-height:1.4em}
 .two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:18px}
 @media(min-width:760px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .f label{display:block;font-weight:500;font-size:14.5px;margin:0 0 6px}
@@ -70,7 +70,7 @@
 .g[aria-disabled=true]{opacity:.5;cursor:default}
 .g:focus-visible{outline:2px solid var(--ivy);outline-offset:3px}
 .empty{font-size:15px;color:var(--stone8);font-style:italic;max-width:none}
-.fnote{font-size:14px;color:var(--sand);margin:12px 0 0;max-width:none}
+.fnote{font-size:14px;color:var(--sandt);margin:12px 0 0;max-width:none}
 `;
 
   class ShiftGoalSetting extends HTMLElement {

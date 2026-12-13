@@ -80,7 +80,7 @@
   ${SC.head('Daily energy <em>tracker</em>', 'Map your energy across the day for at least three days. Rate each part of the day from 1 (very low) to 5 (very high), then see when you tend to peak and dip, and plan your day around it.', MARK)}
   <div class="card">
     <p class="label">Track your days · 1 = very low, 5 = very high</p>
-    <div class="daytabs" role="tablist" aria-label="Days">${s.days.map((x, i) => `<button type="button" class="chip" role="tab" data-day="${i}" aria-selected="${i === s.active}" aria-pressed="${i === s.active}"><span class="dot" style="background:${LINE[i]}"></span>${SC.esc(x.label)}</button>`).join('')}${s.days.length < MAXDAYS ? `<button type="button" class="btn quiet" id="addday" style="min-height:40px">${SC.ICON.plus}Add a day</button>` : ''}</div>
+    <div class="daytabs" role="group" aria-label="Days">${s.days.map((x, i) => `<button type="button" class="chip" data-day="${i}" aria-pressed="${i === s.active}"><span class="dot" style="background:${LINE[i]}"></span>${SC.esc(x.label)}</button>`).join('')}${s.days.length < MAXDAYS ? `<button type="button" class="btn quiet" id="addday" style="min-height:40px">${SC.ICON.plus}Add a day</button>` : ''}</div>
     <div class="when"><label for="when">${SC.esc(d.label)} is</label><input type="text" id="when" maxlength="30" autocomplete="off" placeholder="For example: Monday" value="${SC.esc(d.when)}"></div>
     <div class="blocks">${BLOCKS.map((b, i) => `
       <div class="blk">

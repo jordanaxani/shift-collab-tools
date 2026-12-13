@@ -43,7 +43,7 @@ ol.steps{margin:0 0 16px;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .step:hover{background:var(--cloudl)}.step:disabled{opacity:.4;cursor:default}
 .step:focus-visible{outline:2px solid var(--ivy);outline-offset:2px}
 .rounds .numeral{min-width:28px;text-align:center}
-.safety{font-size:13.5px;color:var(--sand);margin-top:12px;max-width:none}
+.safety{font-size:13.5px;color:var(--sandt);margin-top:12px;max-width:none}
 .done{font:300 22px/1.3 'Cormorant Garamond',Georgia,serif;color:var(--ivy)}
 `;
 
@@ -58,7 +58,7 @@ ol.steps{margin:0 0 16px;padding-left:20px;display:grid;gap:6px;font-size:15px}
       r.innerHTML = `<style>${SC.BASE_CSS}${CSS}</style>
 <div class="wrap">
   ${SC.head('Breathing <em>exercises</em>', 'A few slow breaths can calm your body and clear your head. Pick a technique, press start, and follow the shape. Breathe gently, and stop any time.', MARK)}
-  <div class="picker" role="radiogroup" aria-label="Breathing technique">${TECH.map((x, i) => `<button type="button" class="chip" role="radio" data-t="${i}" aria-checked="${i === this.ti}" aria-pressed="${i === this.ti}">${i === this.ti ? SC.ICON.check : ''}${x.name}</button>`).join('')}</div>
+  <div class="picker" role="radiogroup" aria-label="Breathing technique">${TECH.map((x, i) => `<button type="button" class="chip" role="radio" data-t="${i}" aria-checked="${i === this.ti}">${i === this.ti ? SC.ICON.check : ''}${x.name}</button>`).join('')}</div>
   <div class="card stage">
     <div class="pace">
       <svg id="svg" viewBox="0 0 200 200" aria-hidden="true"></svg>

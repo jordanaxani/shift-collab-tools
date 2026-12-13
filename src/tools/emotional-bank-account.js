@@ -67,7 +67,7 @@
 .picked li span{flex:1;min-width:0}
 .picked li .rm{width:32px;height:32px;color:var(--ivy)}
 .empty{font-size:15px;color:var(--stone8);font-style:italic;max-width:none;margin:0}
-.limit{font-size:13.5px;color:var(--sand);margin:8px 0 0;max-width:none;min-height:1.3em}
+.limit{font-size:13.5px;color:var(--sandt);margin:8px 0 0;max-width:none;min-height:1.3em}
 `;
 
   class ShiftBankAccount extends HTMLElement {
