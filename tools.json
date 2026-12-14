@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -126,6 +126,21 @@
       "slug": "student-reflection",
       "tag": "shift-student-reflection",
       "name": "Student reflection"
+    },
+    {
+      "slug": "ptsd-checklist",
+      "tag": "shift-ptsd",
+      "name": "PTSD checklist"
+    },
+    {
+      "slug": "perceived-stress-scale",
+      "tag": "shift-pss",
+      "name": "Perceived stress scale"
+    },
+    {
+      "slug": "imposter-phenomenon",
+      "tag": "shift-imposter-scale",
+      "name": "Imposter phenomenon"
     }
   ]
 }
