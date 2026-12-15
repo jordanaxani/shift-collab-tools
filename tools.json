@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "repo": "jordanaxani/shift-collab-tools",
   "tools": [
     {
@@ -141,6 +141,21 @@
       "slug": "imposter-phenomenon",
       "tag": "shift-imposter-scale",
       "name": "Imposter phenomenon"
+    },
+    {
+      "slug": "emotion-thermometer",
+      "tag": "shift-thermometer",
+      "name": "Emotion thermometer"
+    },
+    {
+      "slug": "abcd-method",
+      "tag": "shift-abcd",
+      "name": "ABCD method"
+    },
+    {
+      "slug": "wellness-plan",
+      "tag": "shift-wellness-plan",
+      "name": "Wellness plan"
     }
   ]
 }
